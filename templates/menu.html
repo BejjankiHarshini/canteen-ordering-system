@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍔 Smart Ordering System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1200px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .menu-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .menu-image {
+            width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 3px solid #667eea;
+            margin-bottom: 20px;
+        }
+
+        .no-image {
+            background: #f0f0f0;
+            border: 3px dashed #ccc;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            color: #999;
+            font-size: 1.1em;
+        }
+
+        .category {
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .item-card {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .item-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .item-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .item-price {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .add-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .add-btn:hover {
+            background: #764ba2;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-section {
+            background: #f9f9f9;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .cart-title {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .cart-empty {
+            color: #999;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .cart-item-price {
+            color: #667eea;
+            font-size: 0.9em;
+        }
+
+        .cart-item-qty {
+            background: #667eea;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin: 0 5px;
+            font-weight: bold;
+        }
+
+        .cart-item-total {
+            font-weight: bold;
+            color: #333;
+            min-width: 60px;
+            text-align: right;
+        }
+
+        .remove-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 3px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        .remove-btn:hover {
+            background: #ff5252;
+        }
+
+        .cart-total {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            padding: 15px;
+            background: white;
+            border-top: 2px solid #667eea;
+            text-align: right;
+            margin-top: 15px;
+        }
+
+        .student-id-section {
+            background: #f9f9f9;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .checkout-btn:hover:not(:disabled) {
+            transform: scale(1.02);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .error-message {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍔 Smart Ordering System</h1>
+            <p class="subtitle">Order your favorite meals online</p>
+            <p style="font-size: 0.9em; opacity: 0.8;">Items Loading...</p>
+        </header>
+
+        <div class="main-content">
+            <div class="menu-section">
+                {% if menu_image_exists and menu_image_url %}
+                    <div class="menu-image-container">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">📋 Menu</h3>
+                        <img src="/static/menu.jpeg" alt="Canteen Menu" style="width:100%; max-width:800px;">
+                        <!--<img src="{{ menu_image_url }}" alt="Menu" class="menu-image" onerror="this.parentElement.innerHTML='<div class=\"no-image\">📋</div>-->
+                    </div>
+                {% else %}
+                    <div class="no-image">
+                        📋 Menu image not loaded<br>
+                        <small>Place menu.png in data/images/ folder</small>
+                    </div>
+                {% endif %}
+
+                {% if categories %}
+                    {% for category, items in categories.items() %}
+                        <div class="category">
+                            <h2 class="category-title">{{ category }} ({{ items|length }} items)</h2>
+                            <div class="items-grid">
+                                {% for item in items %}
+                                    <div class="item-card" onclick="addToCart('{{ item.item_id }}', '{{ item.name|replace('&#39;', '&apos;')|replace('&', '&amp;') }}', {{ item.price }})">
+                                        <div class="item-name">{{ item.name }}</div>
+                                        <div class="item-price">₹{{ "%.2f"|format(item.price) }}</div>
+                                        <button class="add-btn" onclick="event.stopPropagation();">➕ Add</button>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div style="padding: 40px; text-align: center; background: #fff3cd; border-radius: 10px; color: #856404;">
+                        <h3>⚠️ No Items Found</h3>
+                        <p>Menu items are not loaded from database.</p>
+                        <p style="font-size: 0.9em; margin-top: 10px;">Please run: <code>python final_setup.py</code></p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="sidebar">
+                <div class="student-id-section">
+                    <div class="form-group">
+                        <label for="student_id">Student ID:</label>
+                        <input type="text" id="student_id" placeholder="Enter your ID" value="ONLINE">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payment_method">Payment Method:</label>
+                        <select id="payment_method">
+                            <option value="Cash on Delivery">💵 Cash on Delivery</option>
+                            <option value="Card">💳 Card Payment</option>
+                            <option value="Bank Transfer">🏦 Bank Transfer</option>
+                            <option value="UPI">📱 UPI</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="cart-section">
+                    <div class="cart-title">🛒 Your Cart</div>
+                    <div id="cart-items" class="cart-empty">Your cart is empty</div>
+                    <div class="cart-total">Total: ₹<span id="cart-total">0.00</span></div>
+                    <button class="checkout-btn" id="checkout-btn" onclick="checkout()" disabled>
+                        ✅ Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load cart on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCart();
+        });
+
+        function addToCart(itemId, itemName, itemPrice) {
+            fetch('/api/add-to-cart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    item_id: itemId,
+                    name: itemName,
+                    price: itemPrice
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    updateCart();
+                    console.log(data.message);
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
+        function removeFromCart(itemId) {
+            fetch('/api/remove-from-cart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    item_id: itemId
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                updateCart();
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
+        function updateCart() {
+            fetch('/api/get-cart')
+            .then(response => response.json())
+            .then(data => {
+                const cartItems = data.cart;
+                const total = data.total;
+                const cartDiv = document.getElementById('cart-items');
+
+                if (Object.keys(cartItems).length === 0) {
+                    cartDiv.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+                    document.getElementById('checkout-btn').disabled = true;
+                } else {
+                    let html = '';
+                    for (const [itemId, item] of Object.entries(cartItems)) {
+                        html += `
+                            <div class="cart-item">
+                                <div class="cart-item-info">
+                                    <div class="cart-item-name">${item.name}</div>
+                                    <div class="cart-item-price">₹${item.price.toFixed(2)}</div>
+                                </div>
+                                <span class="cart-item-qty">${item.qty}</span>
+                                <div class="cart-item-total">₹${(item.price * item.qty).toFixed(2)}</div>
+                                <button class="remove-btn" onclick="removeFromCart('${itemId}')">✕</button>
+                            </div>
+                        `;
+                    }
+                    cartDiv.innerHTML = html;
+                    document.getElementById('checkout-btn').disabled = false;
+                }
+
+                document.getElementById('cart-total').textContent = total.toFixed(2);
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
+        function checkout() {
+            const studentId = document.getElementById('student_id').value;
+            const paymentMethod = document.getElementById('payment_method').value;
+
+            if (!studentId) {
+                alert('Please enter your Student ID');
+                return;
+            }
+
+            fetch('/api/checkout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    student_id: studentId,
+                    payment_method: paymentMethod
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log('Checkout successful:', data);
+                    console.log('Token:', data.token_number);
+                    console.log('Message:', data.message);
+
+                    // Show token in alert first, then redirect
+                    alert(data.message + '\n\n' + data.token_number);
+
+                    // Redirect to receipt
+                    window.location.href = `/receipt/${data.order_id}`;
+                } else {
+                    alert('Error: ' + (data.error || 'Checkout failed'));
+                }
+            })
+            .catch(error => {
+                console.error('Checkout error:', error);
+                alert('Error during checkout: ' + error);
+            });
+        }
+    </script>
+</body>
+</html>

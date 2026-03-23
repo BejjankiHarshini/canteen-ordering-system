@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎟️ Order Receipt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .receipt-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .receipt-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .token-section {
+            text-align: center;
+            padding: 30px;
+            background: #f9f9f9;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .token-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .token-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 15px 0;
+        }
+        
+        .token-message {
+            color: #666;
+            font-size: 0.95em;
+            margin-top: 10px;
+        }
+        
+        .receipt-body {
+            padding: 25px;
+        }
+        
+        .receipt-info {
+            margin-bottom: 20px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-label {
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .info-value {
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .items-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        
+        .items-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+        
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .item-name {
+            flex: 1;
+            color: #333;
+        }
+        
+        .item-qty {
+            color: #666;
+            margin: 0 10px;
+        }
+        
+        .item-price {
+            color: #667eea;
+            font-weight: bold;
+            min-width: 60px;
+            text-align: right;
+        }
+        
+        .total-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #667eea;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .total-amount {
+            color: #667eea;
+        }
+        
+        .receipt-footer {
+            padding: 20px;
+            text-align: center;
+            background: #f9f9f9;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-print {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background: #764ba2;
+        }
+        
+        .btn-new-order {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-new-order:hover {
+            background: #45a049;
+        }
+        
+        .success-badge {
+            background: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .receipt-number {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .receipt-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .button-group {
+                display: none;
+            }
+            
+            .receipt-footer {
+                border-top: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .receipt-header h1 {
+                font-size: 1.5em;
+            }
+            
+            .token-number {
+                font-size: 2.2em;
+            }
+            
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt-container">
+        <div class="receipt-header">
+            <h1>🎉 Order Confirmed!</h1>
+            <p>Thank you for your order</p>
+        </div>
+        
+        <div class="token-section">
+            <div class="success-badge">✅ SUCCESS</div>
+            <div class="token-label">🎉 Your Order is Placed</div>
+            <div class="token-label">Your Token Number is:</div>
+            <div class="token-number">{{ token_number }}</div>
+            <div class="token-message">📍 Show this token at the counter to collect your order</div>
+        </div>
+        
+        <div class="receipt-body">
+            <div class="receipt-info">
+                <div class="info-row">
+                    <span class="info-label">📋 Order ID:</span>
+                    <span class="info-value">{{ order_id }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">👤 Student ID:</span>
+                    <span class="info-value">{{ student_id }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">📅 Date & Time:</span>
+                    <span class="info-value">{{ timestamp }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">💳 Payment Method:</span>
+                    <span class="info-value">{{ payment_method }}</span>
+                </div>
+            </div>
+            
+            <div class="items-section">
+                <div class="items-title">📦 Ordered Items:</div>
+                {% for item in items %}
+                    <div class="item-row">
+                        <span class="item-name">{{ item.item_name or item.name }}</span>
+                        <span class="item-qty">×{{ item.quantity or item.qty }}</span>
+                        <span class="item-price">₹{{ "%.2f"|format((item.price or 0) * (item.quantity or item.qty or 1)) }}</span>
+                    </div>
+                {% endfor %}
+                
+                <div class="total-section">
+                    <div class="total-row">
+                        <span>Total Amount:</span>
+                        <span class="total-amount">₹{{ "%.2f"|format(total_amount) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="receipt-footer">
+            <p><strong>⏱️ Order Status:</strong> Processing</p>
+            <div class="receipt-number">Receipt #{{ order_id }}</div>
+            
+            <div class="button-group">
+                <button class="btn btn-print" onclick="window.print()">🖨️ Print</button>
+                <button class="btn btn-new-order" onclick="window.location.href='/'">➕ New Order</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

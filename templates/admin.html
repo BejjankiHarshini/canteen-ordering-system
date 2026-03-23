@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Smart Ordering System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .header h1 { font-size: 24px; }
+        .header a {
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .header a:hover { background: rgba(255,255,255,0.3); }
+
+        /* STATS */
+        .stats {
+            display: flex;
+            gap: 20px;
+            padding: 25px 30px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 30px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-card .label {
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+        .stat-card.pending .number { color: #f39c12; }
+        .stat-card.revenue .number { color: #27ae60; }
+
+        /* FILTERS */
+        .filters {
+            padding: 0 30px 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 18px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+
+        /* TABLE */
+        .table-container {
+            padding: 0 30px 30px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+            vertical-align: top;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fafafa; }
+
+        /* TOKEN */
+        .token {
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        /* STATUS BADGE */
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-Pending { background: #fff3cd; color: #856404; }
+        .status-Ready { background: #d1ecf1; color: #0c5460; }
+        .status-Delivered { background: #d4edda; color: #155724; }
+        .status-Cancelled { background: #f8d7da; color: #721c24; }
+
+        /* ITEMS LIST */
+        .items-list { font-size: 13px; color: #555; line-height: 1.6; }
+        .items-list span { display: block; }
+
+        /* PRICE */
+        .price { font-weight: bold; color: #27ae60; }
+
+        /* ACTION BUTTONS */
+        .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn {
+            padding: 5px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-ready { background: #d1ecf1; color: #0c5460; }
+        .btn-ready:hover { background: #17a2b8; color: white; }
+        .btn-delivered { background: #d4edda; color: #155724; }
+        .btn-delivered:hover { background: #28a745; color: white; }
+        .btn-cancel { background: #f8d7da; color: #721c24; }
+        .btn-cancel:hover { background: #dc3545; color: white; }
+
+        /* DATE */
+        .date { font-size: 12px; color: #888; }
+
+        /* NO ORDERS */
+        .no-orders {
+            text-align: center;
+            padding: 50px;
+            color: #888;
+            font-size: 18px;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            display: none;
+            z-index: 9999;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column; gap: 10px; text-align: center; }
+            .stats { padding: 15px; }
+            .table-container { padding: 0 10px 20px; }
+            th, td { padding: 10px 8px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🍽️ Admin Panel — Orders</h1>
+    <a href="/">← Back to Menu</a>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="stat-card">
+        <div class="number">{{ total_orders }}</div>
+        <div class="label">Total Orders</div>
+    </div>
+    <div class="stat-card pending">
+        <div class="number">{{ pending_orders }}</div>
+        <div class="label">Pending Orders</div>
+    </div>
+    <div class="stat-card revenue">
+        <div class="number">Rs.{{ "%.0f"|format(total_revenue) }}</div>
+        <div class="label">Total Revenue</div>
+    </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+    <button class="filter-btn active" onclick="filterOrders('all', this)">All Orders</button>
+    <button class="filter-btn" onclick="filterOrders('Pending', this)">Pending</button>
+    <button class="filter-btn" onclick="filterOrders('Ready', this)">Ready</button>
+    <button class="filter-btn" onclick="filterOrders('Delivered', this)">Delivered</button>
+</div>
+
+<!-- TABLE -->
+<div class="table-container">
+    {% if orders %}
+    <table id="ordersTable">
+        <thead>
+            <tr>
+                <th>Token</th>
+                <th>Order ID</th>
+                <th>Student</th>
+                <th>Items Ordered</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Date & Time</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr id="row-{{ order.order_id }}" data-status="{{ order.status }}">
+                <td><span class="token">{{ order.token_number }}</span></td>
+                <td style="font-size:11px; color:#888;">{{ order.order_id[-12:] }}</td>
+                <td>{{ order.student_id }}</td>
+                <td>
+                    <div class="items-list">
+                        {% if order.items %}
+                            {% for item in order.items %}
+                            <span>• {{ item.item_name }} x{{ item.quantity }} — Rs.{{ item.price }}</span>
+                            {% endfor %}
+                        {% else %}
+                            <span style="color:#aaa;">No items found</span>
+                        {% endif %}
+                    </div>
+                </td>
+                <td><span class="price">Rs.{{ "%.0f"|format(order.total_price) }}</span></td>
+                <td style="font-size:12px;">{{ order.payment_method }}</td>
+                <td>
+                    <span class="status-badge status-{{ order.status }}" id="status-{{ order.order_id }}">
+                        {{ order.status }}
+                    </span>
+                </td>
+                <td><span class="date">{{ order.created_at }}</span></td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn btn-ready" onclick="updateStatus('{{ order.order_id }}', 'Ready')">Ready</button>
+                        <button class="btn btn-delivered" onclick="updateStatus('{{ order.order_id }}', 'Delivered')">Delivered</button>
+                        <button class="btn btn-cancel" onclick="updateStatus('{{ order.order_id }}', 'Cancelled')">Cancel</button>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="no-orders">📭 No orders yet!</div>
+    {% endif %}
+</div>
+
+<div class="toast" id="toast">✅ Order status updated!</div>
+
+<script>
+    function updateStatus(orderId, newStatus) {
+        fetch('/admin/update-status', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({order_id: orderId, status: newStatus})
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                // Update badge
+                const badge = document.getElementById('status-' + orderId);
+                badge.textContent = newStatus;
+                badge.className = 'status-badge status-' + newStatus;
+
+                // Update row data
+                const row = document.getElementById('row-' + orderId);
+                row.setAttribute('data-status', newStatus);
+
+                // Show toast
+                const toast = document.getElementById('toast');
+                toast.style.display = 'block';
+                setTimeout(() => toast.style.display = 'none', 2500);
+            }
+        })
+        .catch(e => alert('Error updating status'));
+    }
+
+    function filterOrders(status, btn) {
+        // Update active button
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Filter rows
+        document.querySelectorAll('#ordersTable tbody tr').forEach(row => {
+            if (status === 'all' || row.getAttribute('data-status') === status) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
